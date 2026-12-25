@@ -10,9 +10,10 @@ __pycache__/
 # runtime artifacts
 data/uploads/*
 !data/uploads/.gitkeep
-results/*.json
+results/ci-*.json
 results/runs/
 .DS_Store
+harness/*.egg-info/
 
 # scratch
 *.tmp
