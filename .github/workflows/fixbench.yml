@@ -1,0 +1,55 @@
+name: fixbench exploit-replay
+
+# Runs the exploit-replay harness on a representative subset using the
+# deterministic reference fixer (no API key, no local LLM needed). If a fixer
+# change reintroduces an exploitable path, a grade stops being "good" and this
+# job fails. All exploit traffic is confined to the localhost target.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  exploit-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install target deps
+        run: npm install --no-audit --no-fund
+
+      - name: Regenerate and check the vuln manifest
+        run: |
+          node scripts/dump-manifest.js
+          git diff --exit-code vulns.manifest.json
+
+      - uses: astral-sh/setup-uv@v5
+      - name: Set up Python harness
+        working-directory: harness
+        run: |
+          uv venv
+          uv pip install -e ".[dev]"
+
+      - name: Run exploit-replay on the CI subset (reference fixer)
+        working-directory: harness
+        run: uv run python -m fixbench.run --fixer rules --subset ci --out ../results/ci-rules.json
+
+      - name: Assert no subset vuln is still exploitable (regression gate)
+        working-directory: harness
+        run: uv run pytest -q
+
+      - name: Write results to the job summary
+        if: always()
+        working-directory: harness
+        run: uv run python -m fixbench.report --results-dir ../results --github-summary || true
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fixbench-results
+          path: results/*.json
