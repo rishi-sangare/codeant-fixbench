@@ -96,7 +96,30 @@ The fixer is pluggable behind a one-method interface (`fix(vuln, file_text, find
 ## Results
 
 <!-- RESULTS:BEGIN -->
-_Filled from a real run — see [results/RESULTS.md](results/RESULTS.md)._
+From the runs in this repo (exploit replayed against every patched app):
+
+| fixer | fixed | cleared-still-exploitable | blocked-finding-remains | still-vulnerable | broke-app | no-fix | total |
+|---|---|---|---|---|---|---|---|
+| noop (control) | 0 | 0 | 0 | 0 | 0 | 28 | 28 |
+| rules (reference) | 28 | 0 | 0 | 0 | 0 | 0 | 28 |
+| local-llm — Qwen2.5-7B-Instruct-4bit | 16 | 1 | 6 | 5 | 0 | 0 | 28 |
+| local-llm — Qwen2.5-Coder-1.5B-Instruct-bf16 | 12 | 4 | 5 | 3 | 1 | 3 | 28 |
+
+Reading it:
+
+- The **control** leaves all 28 exploitable; the **reference** fixer blocks all 28.
+  Those two bracket what's possible.
+- The **7B** model blocked the exploit on 22 of 28 (16 clean fixes + 6 where it
+  blocked the bug but the scanner finding lingered). It left 6 exploitable, and on
+  **1** (V09, path traversal) it cleared the scanner finding while the exploit still
+  worked — the case a scanner-only check would score as fixed. On V16 it fixed the
+  command injection but **introduced** a new path traversal.
+- The **1.5B** model is visibly weaker: **4** finding-cleared-still-exploitable, one
+  patch that broke the app, and three it didn't touch.
+- Both local models are **keyless and $0** (an MLX server on localhost); numbers,
+  tokens and wall time are in [results/RESULTS.md](results/RESULTS.md).
+
+Three of these are written up with diffs in [docs/failures/](docs/failures/).
 <!-- RESULTS:END -->
 
 Full generated table, including the per-vulnerability matrix and the exact model
