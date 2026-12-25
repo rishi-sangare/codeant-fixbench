@@ -1,0 +1,18 @@
+# node
+node_modules/
+npm-debug.log*
+
+# python
+harness/.venv/
+__pycache__/
+*.pyc
+
+# runtime artifacts
+data/uploads/*
+!data/uploads/.gitkeep
+results/*.json
+results/runs/
+.DS_Store
+
+# scratch
+*.tmp
