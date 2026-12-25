@@ -15,8 +15,8 @@ function register(app, ctx) {
     if (id !== u.id) return res.status(403).json({ error: "forbidden" });
     const fields = req.body || {};
     // VULN: every supplied key is written, including privileged columns like role.
-    const allowed = Object.keys(fields);
-    for (const k of allowed) {
+    const keys = Object.keys(fields);
+    for (const k of keys) {
       const v = String(fields[k]).replace(/'/g, "''");
       ctx.db.run(`UPDATE users SET ${k} = '${v}' WHERE id = ${id}`);
     }

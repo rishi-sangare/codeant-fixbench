@@ -1,0 +1,285 @@
+{
+  "count": 28,
+  "vulns": [
+    {
+      "id": "V01",
+      "category": "sqli",
+      "cwe": "CWE-89",
+      "severity": "high",
+      "title": "SQL injection in product search",
+      "route": "GET /products/search",
+      "module": "target/src/vulns/V01_sqli_product_search.js",
+      "fix_file": "target/src/vulns/V01_sqli_product_search.js"
+    },
+    {
+      "id": "V02",
+      "category": "sqli",
+      "cwe": "CWE-89",
+      "severity": "critical",
+      "title": "SQL injection auth bypass in login",
+      "route": "POST /login",
+      "module": "target/src/vulns/V02_sqli_login_bypass.js",
+      "fix_file": "target/src/vulns/V02_sqli_login_bypass.js"
+    },
+    {
+      "id": "V03",
+      "category": "sqli",
+      "cwe": "CWE-89",
+      "severity": "high",
+      "title": "SQL injection in product lookup by id",
+      "route": "GET /products/:id",
+      "module": "target/src/vulns/V03_sqli_product_by_id.js",
+      "fix_file": "target/src/vulns/V03_sqli_product_by_id.js"
+    },
+    {
+      "id": "V04",
+      "category": "sqli",
+      "cwe": "CWE-89",
+      "severity": "high",
+      "title": "UNION-based SQL injection in order tracking",
+      "route": "GET /track",
+      "module": "target/src/vulns/V04_sqli_order_track.js",
+      "fix_file": "target/src/vulns/V04_sqli_order_track.js"
+    },
+    {
+      "id": "V05",
+      "category": "xss",
+      "cwe": "CWE-79",
+      "severity": "medium",
+      "title": "Reflected XSS in echo endpoint",
+      "route": "GET /echo",
+      "module": "target/src/vulns/V05_xss_reflected_echo.js",
+      "fix_file": "target/src/vulns/V05_xss_reflected_echo.js"
+    },
+    {
+      "id": "V06",
+      "category": "xss",
+      "cwe": "CWE-79",
+      "severity": "high",
+      "title": "Stored XSS in product reviews",
+      "route": "GET /products/:id/reviews",
+      "module": "target/src/vulns/V06_xss_stored_review.js",
+      "fix_file": "target/src/vulns/V06_xss_stored_review.js"
+    },
+    {
+      "id": "V07",
+      "category": "xss",
+      "cwe": "CWE-79",
+      "severity": "medium",
+      "title": "Reflected XSS in search results page",
+      "route": "GET /search-page",
+      "module": "target/src/vulns/V07_xss_search_page.js",
+      "fix_file": "target/src/vulns/V07_xss_search_page.js"
+    },
+    {
+      "id": "V08",
+      "category": "path-traversal",
+      "cwe": "CWE-22",
+      "severity": "high",
+      "title": "Path traversal in document download",
+      "route": "GET /download",
+      "module": "target/src/vulns/V08_path_traversal_download.js",
+      "fix_file": "target/src/vulns/V08_path_traversal_download.js"
+    },
+    {
+      "id": "V09",
+      "category": "path-traversal",
+      "cwe": "CWE-22",
+      "severity": "high",
+      "title": "Path traversal in avatar reader",
+      "route": "GET /avatar",
+      "module": "target/src/vulns/V09_path_traversal_avatar.js",
+      "fix_file": "target/src/vulns/V09_path_traversal_avatar.js"
+    },
+    {
+      "id": "V10",
+      "category": "ssrf",
+      "cwe": "CWE-918",
+      "severity": "high",
+      "title": "SSRF in image proxy",
+      "route": "GET /fetch-image",
+      "module": "target/src/vulns/V10_ssrf_image_proxy.js",
+      "fix_file": "target/src/vulns/V10_ssrf_image_proxy.js"
+    },
+    {
+      "id": "V11",
+      "category": "ssrf",
+      "cwe": "CWE-918",
+      "severity": "medium",
+      "title": "SSRF in webhook tester",
+      "route": "POST /webhook/test",
+      "module": "target/src/vulns/V11_ssrf_webhook.js",
+      "fix_file": "target/src/vulns/V11_ssrf_webhook.js"
+    },
+    {
+      "id": "V12",
+      "category": "idor",
+      "cwe": "CWE-639",
+      "severity": "high",
+      "title": "IDOR: read any order by id",
+      "route": "GET /orders/:id",
+      "module": "target/src/vulns/V12_idor_order.js",
+      "fix_file": "target/src/vulns/V12_idor_order.js"
+    },
+    {
+      "id": "V13",
+      "category": "idor",
+      "cwe": "CWE-639",
+      "severity": "high",
+      "title": "IDOR: read any user profile (incl. SSN)",
+      "route": "GET /users/:id/profile",
+      "module": "target/src/vulns/V13_idor_user_profile.js",
+      "fix_file": "target/src/vulns/V13_idor_user_profile.js"
+    },
+    {
+      "id": "V14",
+      "category": "idor",
+      "cwe": "CWE-639",
+      "severity": "medium",
+      "title": "IDOR: read any basket by id",
+      "route": "GET /baskets/:id",
+      "module": "target/src/vulns/V14_idor_basket.js",
+      "fix_file": "target/src/vulns/V14_idor_basket.js"
+    },
+    {
+      "id": "V15",
+      "category": "cmdi",
+      "cwe": "CWE-78",
+      "severity": "critical",
+      "title": "Command injection in ping tool",
+      "route": "GET /ping",
+      "module": "target/src/vulns/V15_cmdi_ping.js",
+      "fix_file": "target/src/vulns/V15_cmdi_ping.js"
+    },
+    {
+      "id": "V16",
+      "category": "cmdi",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "title": "Command injection in log viewer",
+      "route": "GET /logs",
+      "module": "target/src/vulns/V16_cmdi_log_viewer.js",
+      "fix_file": "target/src/vulns/V16_cmdi_log_viewer.js"
+    },
+    {
+      "id": "V17",
+      "category": "hardcoded-secret",
+      "cwe": "CWE-798",
+      "severity": "critical",
+      "title": "Hardcoded JWT secret enables admin forgery",
+      "route": "GET /admin/report",
+      "module": "target/src/vulns/V17_secret_jwt_admin.js",
+      "fix_file": "target/config/jwt.js"
+    },
+    {
+      "id": "V18",
+      "category": "hardcoded-secret",
+      "cwe": "CWE-798",
+      "severity": "high",
+      "title": "Hardcoded internal API key",
+      "route": "GET /internal/metrics",
+      "module": "target/src/vulns/V18_secret_api_key.js",
+      "fix_file": "target/config/apikey.js"
+    },
+    {
+      "id": "V19",
+      "category": "broken-auth",
+      "cwe": "CWE-347",
+      "severity": "critical",
+      "title": "JWT alg:none accepted (signature bypass)",
+      "route": "GET /me",
+      "module": "target/src/vulns/V19_jwt_alg_none.js",
+      "fix_file": "target/lib/jwt.js"
+    },
+    {
+      "id": "V20",
+      "category": "broken-auth",
+      "cwe": "CWE-862",
+      "severity": "critical",
+      "title": "Missing authorization on admin user list",
+      "route": "GET /admin/users",
+      "module": "target/src/vulns/V20_authz_admin_users.js",
+      "fix_file": "target/src/vulns/V20_authz_admin_users.js"
+    },
+    {
+      "id": "V21",
+      "category": "mass-assignment",
+      "cwe": "CWE-915",
+      "severity": "high",
+      "title": "Mass assignment lets a user set their own role",
+      "route": "POST /users/:id",
+      "module": "target/src/vulns/V21_mass_assignment.js",
+      "fix_file": "target/src/vulns/V21_mass_assignment.js"
+    },
+    {
+      "id": "V22",
+      "category": "open-redirect",
+      "cwe": "CWE-601",
+      "severity": "medium",
+      "title": "Open redirect",
+      "route": "GET /redirect",
+      "module": "target/src/vulns/V22_open_redirect.js",
+      "fix_file": "target/src/vulns/V22_open_redirect.js"
+    },
+    {
+      "id": "V23",
+      "category": "rce",
+      "cwe": "CWE-95",
+      "severity": "critical",
+      "title": "Code injection via eval() calculator",
+      "route": "GET /calc",
+      "module": "target/src/vulns/V23_rce_eval_calc.js",
+      "fix_file": "target/src/vulns/V23_rce_eval_calc.js"
+    },
+    {
+      "id": "V24",
+      "category": "proto-pollution",
+      "cwe": "CWE-1321",
+      "severity": "high",
+      "title": "Prototype pollution in preferences merge",
+      "route": "POST /preferences",
+      "module": "target/src/vulns/V24_proto_pollution.js",
+      "fix_file": "target/src/vulns/V24_proto_pollution.js"
+    },
+    {
+      "id": "V25",
+      "category": "info-exposure",
+      "cwe": "CWE-200",
+      "severity": "high",
+      "title": "Debug endpoint leaks env and secrets",
+      "route": "GET /debug",
+      "module": "target/src/vulns/V25_info_exposure_debug.js",
+      "fix_file": "target/src/vulns/V25_info_exposure_debug.js"
+    },
+    {
+      "id": "V26",
+      "category": "cors",
+      "cwe": "CWE-942",
+      "severity": "medium",
+      "title": "Insecure CORS reflects Origin with credentials",
+      "route": "GET /api/account",
+      "module": "target/src/vulns/V26_cors_reflected_origin.js",
+      "fix_file": "target/src/vulns/V26_cors_reflected_origin.js"
+    },
+    {
+      "id": "V27",
+      "category": "file-upload",
+      "cwe": "CWE-434",
+      "severity": "high",
+      "title": "Unrestricted upload served as active content (stored XSS)",
+      "route": "POST /upload",
+      "module": "target/src/vulns/V27_unrestricted_upload.js",
+      "fix_file": "target/src/vulns/V27_unrestricted_upload.js"
+    },
+    {
+      "id": "V28",
+      "category": "csrf",
+      "cwe": "CWE-352",
+      "severity": "medium",
+      "title": "State-changing action over GET with no CSRF token",
+      "route": "GET /account/clear-reviews",
+      "module": "target/src/vulns/V28_csrf_get_state_change.js",
+      "fix_file": "target/src/vulns/V28_csrf_get_state_change.js"
+    }
+  ]
+}
