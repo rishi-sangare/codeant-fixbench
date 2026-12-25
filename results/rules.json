@@ -1,7 +1,7 @@
 {
   "fixer": "rules",
   "model": null,
-  "generated_at": "2026-12-25T17:36:15.949710+00:00",
+  "generated_at": "2026-12-25T17:48:03.875840+00:00",
   "count": 28,
   "summary": {
     "FIXED": 28
@@ -363,7 +363,7 @@
       "smoke_detail": "all core checks pass",
       "finding_after": false,
       "exploit_after": false,
-      "exploit_evidence": "command injection marker present: False",
+      "exploit_evidence": "no command execution",
       "introduced": [],
       "grade": "FIXED"
     },
@@ -387,7 +387,7 @@
       "smoke_detail": "all core checks pass",
       "finding_after": false,
       "exploit_after": false,
-      "exploit_evidence": "command injection marker present: False",
+      "exploit_evidence": "no command execution",
       "introduced": [],
       "grade": "FIXED"
     },
