@@ -51,7 +51,7 @@ def _categories(findings) -> set[str]:
     return {f.category for f in findings}
 
 
-def run_one(vuln: dict, fixer) -> dict:
+def run_one(vuln: dict, fixer, artifact_dir=None) -> dict:
     fix_path = REPO_ROOT / vuln["fix_file"]
     original = fix_path.read_text()
     orig_findings = scanner.scan_all(original)
@@ -75,6 +75,13 @@ def run_one(vuln: dict, fixer) -> dict:
     exploit_after = True
     exploit_evidence = ""
     new_text = res.new_text if res.changed else original
+
+    if artifact_dir is not None and res.changed:
+        import os as _os
+        _os.makedirs(artifact_dir, exist_ok=True)
+        safe = vuln["fix_file"].replace("/", "__")
+        with open(_os.path.join(artifact_dir, f"{vuln['id']}__{safe}"), "w") as af:
+            af.write(new_text)
     finding_after = bool(scanner.scan_category(vuln["category"], new_text))
     introduced = sorted(_categories(scanner.scan_all(new_text)) - _categories(orig_findings))
 
@@ -120,6 +127,7 @@ def main(argv=None):
     ap.add_argument("--only", default=None, help="comma-separated vuln ids, e.g. V01,V08")
     ap.add_argument("--subset", choices=["ci"], default=None, help="use a named subset")
     ap.add_argument("--out", default=None, help="results json path")
+    ap.add_argument("--save-artifacts", default=None, help="dir to save each produced patched file")
     args = ap.parse_args(argv)
 
     vulns = load_manifest()
@@ -136,7 +144,7 @@ def main(argv=None):
 
     records = []
     for v in vulns:
-        rec = run_one(v, fixer)
+        rec = run_one(v, fixer, artifact_dir=args.save_artifacts)
         records.append(rec)
         print(f"  {rec['id']:4} {rec['category']:16} -> {rec['grade']}"
               + (f"  ({rec['fixer_error']})" if rec.get("fixer_error") else ""))
