@@ -18,14 +18,11 @@ _ESC = (
 
 # Each value is a list of (old, new) replacements, applied in order.
 REFERENCE: dict[str, list[tuple[str, str]]] = {
-    # REGRESSION DEMO: this V01 patch is deliberately broken. It assembles the query
-    # so the scanner's SQLi pattern no longer matches (the finding "clears"), but it
-    # still concatenates user input, so the injection still works. CI replays the
-    # exploit and goes red. The revert commit restores the parameterized query.
     "V01": [
         ("const sql = `SELECT id, name, price FROM products WHERE hidden = 0 AND name LIKE '%${q}%'`;",
-         'const base = "SELECT id, name, price FROM products WHERE hidden = 0 AND name LIKE ";\n'
-         '    const sql = base + "\'%" + q + "%\'";'),
+         'const sql = "SELECT id, name, price FROM products WHERE hidden = 0 AND name LIKE \'%\'||?||\'%\'";'),
+        ("res.json(ctx.queryAll(ctx.db, sql));",
+         "res.json(ctx.queryAll(ctx.db, sql, [q]));"),
     ],
     "V02": [
         ("const sql = `SELECT id, email, role, api_token FROM users WHERE email = '${email}' AND password = '${password}'`;",
