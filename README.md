@@ -169,8 +169,12 @@ about a model.
 
 That makes it a real regression gate: change a fixer so it reintroduces an
 exploitable path, and the matching grade stops being good, so CI goes red. Revert,
-and it's green. There's a worked example of exactly that in
-[docs/failures/](docs/failures/).
+and it's green. [PR #1](https://github.com/rishi-sangare/codeant-fixbench/pull/1) is
+a worked example, left open unmerged: a suppress-only V01 fix turns CI red
+([run](https://github.com/rishi-sangare/codeant-fixbench/actions/runs/52154336521)),
+the revert turns it green
+([run](https://github.com/rishi-sangare/codeant-fixbench/actions/runs/52154420279)).
+See [docs/failures/](docs/failures/) for the writeups.
 
 ## Honest limitations
 
