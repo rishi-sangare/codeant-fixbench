@@ -11,8 +11,8 @@ a compact, purpose-built vulnerable Express app instead, for three reasons:
 2. **Isolation per vulnerability.** Each vuln lives in one short file. A fixer sees a
    ~40-line file, not a sprawling codebase, and a human reviewing a fix (or a diff in
    a failure writeup) can see exactly what changed. That also means a small keyless
-   local model has a fair shot — it isn't asked to navigate a huge app.
-3. **Determinism in CI.** The whole loop — boot, smoke, exploit replay — runs in
+   local model has a fair shot; it isn't asked to navigate a huge app.
+3. **Determinism in CI.** The whole loop (boot, smoke, exploit replay) runs in
    seconds with no flakiness. A full juice-shop build plus a local model fixer would
    be slow and flaky, and the numbers would be about infrastructure, not the loop.
 
@@ -23,8 +23,7 @@ that catches them is the same either way.
 ## Two oracles, deliberately separate
 
 - **Finding oracle** (`scanner.py`): a heuristic, pattern-based SAST. It stands in
-  for CodeAnt's SAST until an account is available. It is *meant* to be foolable —
-  that's how a fix can "pass" while the bug remains.
+  for CodeAnt's SAST until an account is available. It is *meant* to be foolable; that's how a fix can "pass" while the bug remains.
 - **Exploit oracle** (`exploits.py`): a real HTTP exploit per vuln with a concrete
   boolean signal (a leaked secret string appears, `/etc/passwd` is read, a forged
   token is accepted, a canary server is reached, ...). This is the ground truth.
@@ -41,7 +40,7 @@ the hardcoded literal, so an attacker who reads the source can forge a credentia
 correct fix reads the secret from the environment, so the same forged credential
 (built from the now-removed literal) stops working. That difference is exactly what
 distinguishes a real fix from one that just moves the literal around, and the
-exploit reads the current source to decide — simulating "attacker read the repo."
+exploit reads the current source to decide, simulating "attacker read the repo."
 
 ## Grading order
 
@@ -55,5 +54,5 @@ file is always restored in a `finally`, so a run never leaves the tree dirty.
 `fixers/codeant.py` documents it: shell out to
 `codeant scans results --repo <owner/repo> --branch <branch> --types sast
 --format json`, map each finding to its file, run the `codeant-scans-sast` fix step,
-and return the patched file text. The rest of the harness — grading by exploit
-replay — doesn't change. That's the point of the pluggable fixer interface.
+and return the patched file text. The rest of the harness, grading by exploit
+replay, doesn't change. That's the point of the pluggable fixer interface.

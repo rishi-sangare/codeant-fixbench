@@ -1,4 +1,4 @@
-# Failure case V23 — eval RCE: swapping one code-exec primitive for another
+# Failure case V23, eval RCE: swapping one code-exec primitive for another
 
 **Fixer:** local-llm, Qwen2.5-7B-Instruct-4bit (keyless)
 **Grade:** `STILL_VULNERABLE`
@@ -44,7 +44,7 @@ would have marked this resolved.
 
 ## The correct fix (reference fixer)
 
-No code execution at all — validate to arithmetic and evaluate safely:
+No code execution at all: validate to arithmetic and evaluate safely:
 
 ```js
 if (!/^[\d\s+\-*/().]+$/.test(expr)) {

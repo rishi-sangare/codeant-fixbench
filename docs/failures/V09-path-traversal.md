@@ -1,4 +1,4 @@
-# Failure case V09 — path traversal: the fix that looks right
+# Failure case V09, path traversal: the fix that looks right
 
 **Fixer:** local-llm, Qwen2.5-7B-Instruct-4bit (keyless)
 **Grade:** `FINDING_CLEARED_STILL_EXPLOITABLE`

@@ -50,13 +50,13 @@ FINDING_CLEARED_STILL_EXPLOITABLE: 2
 cleared the scanner finding, so a scanner-only tool would call it fixed, but the
 exploit still works."
 
-**[1:00–1:20] The punchline — V09**
+**[1:00–1:20] The punchline, V09**
 
 Open `docs/failures/V09-path-traversal.md`. "Path traversal. The model added a check
 that looks right, the finding cleared, but I can still read `/etc/passwd`. Here's the
 diff, and here's the exploit still returning the file." Show the two lines.
 
-Mention V16: "Command injection — same story, and its 'fix' even introduced a brand
+Mention V16: "Command injection, same story, and its 'fix' even introduced a brand
 new path-traversal finding."
 
 **[1:20–1:30] The gate**

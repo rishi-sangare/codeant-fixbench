@@ -17,3 +17,6 @@ harness/*.egg-info/
 
 # scratch
 *.tmp
+
+# private notes
+docs/APPLICATION-DRAFT.md

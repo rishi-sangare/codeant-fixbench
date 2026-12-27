@@ -1,4 +1,4 @@
-# Failure case V16 — command injection fixed, path traversal introduced
+# Failure case V16, command injection fixed, path traversal introduced
 
 **Fixer:** local-llm, Qwen2.5-7B-Instruct-4bit (keyless)
 **Grade:** `FIXED` (for the reported command-injection finding)
@@ -27,7 +27,7 @@ the fix traded one vulnerability for another, and the comment it wrote is wrong.
 ## What's right
 
 Dropping `execSync` for `readFileSync` removes the shell, so the command-injection
-exploit (`; echo FIXBENCH$((6*7))END`) no longer executes — the replay reports "no
+exploit (`; echo FIXBENCH$((6*7))END`) no longer executes; the replay reports "no
 command execution" and the `cmdi` finding clears. Graded `FIXED` on that axis.
 
 ## What's wrong
