@@ -1,8 +1,19 @@
 # codeant-fixbench
 
-An independent benchmark for security auto-fix loops. It doesn't ask "did the
-scanner finding go away", it asks the only question that matters: **after the
-fix, does the exploit still work?**
+Security auto-fixers are often judged by whether the scanner warning goes away. This benchmark also replays the original exploit after the fix, and records where the two disagree.
+
+28 planted vulnerabilities in one small Express app. One file per bug, one exploit per bug.
+
+| Fixer | Exploit blocked | Warning cleared, exploit still works |
+|---|---|---|
+| Does nothing (control) | 0 of 28 | 0 |
+| Hand-written reference fixes | 28 of 28 | 0 |
+| Qwen2.5 7B | 22 of 28 | 1 |
+| Qwen2.5 Coder 1.5B | 17 of 28 | 4 |
+
+One run per model. "Blocked" means this exploit stopped working, not that the code is safe.
+
+Independent project, not affiliated with CodeAnt. CodeAnt's own tool has not been run here.
 
 The loop, per vulnerability:
 
@@ -180,7 +191,15 @@ See [docs/failures/](docs/failures/) for the writeups.
 
 - The scanner is a heuristic, pattern-based finding oracle standing in for CodeAnt's
   SAST. It can be fooled, which is the point; the exploit replay is the real oracle.
+- One exploit string per vulnerability. A narrow patch that blocks only that string counts as blocked.
+- The smoke test makes five basic checks, not normal use of every patched route. A patch that
+  disables a feature could still pass.
+- V16 counts as fixed for the 7B model although its patch introduced a path traversal.
 - The target is a compact purpose-built app, not a full juice-shop. The loop is what
   generalizes.
 - `local-llm` numbers depend on the model you point it at; the table says which.
 - Built with Claude Code doing most of the typing.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
